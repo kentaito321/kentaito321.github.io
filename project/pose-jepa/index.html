@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models — coming soon from Kenta Ito, Hideo Saito, and Masashi Hatano.">
+  <meta property="og:title" content="Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models">
+  <meta property="og:description" content="A project on pose-grounded representations for latent world models. Coming soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kentaito321.github.io/project/pose-jepa/static/images/pose-jepa-teaser.svg">
+  <title>Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models</title>
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="/" aria-label="Kenta Ito home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Pose-JEPA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#approach">Approach</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="status-pill"><span aria-hidden="true"></span> Coming soon</div>
+        <h1><span class="title-accent">Pose-JEPA:</span> Learning Pose-Grounded Representation for Latent World Models</h1>
+
+        <div class="authors" aria-label="Authors">
+          <a href="https://kentaito321.github.io/">Kenta Ito</a>
+          <span aria-hidden="true">·</span>
+          <span>Hideo Saito</span>
+          <span aria-hidden="true">·</span>
+          <a href="https://masashi-hatano.github.io/">Masashi Hatano</a>
+        </div>
+        <p class="affiliation">Keio University</p>
+
+        <div class="publication-links" aria-label="Project links">
+          <a class="button button-dark" href="#citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v6h5M10 13h6M10 17h6"/></svg>
+            Citation
+          </a>
+          <a class="button button-light" href="/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg>
+            Project Home
+          </a>
+        </div>
+
+        <p class="release-note">Paper, code, and project assets will be released when available.</p>
+      </div>
+    </section>
+
+    <section class="teaser-section" aria-labelledby="teaser-caption">
+      <div class="container is-wide">
+        <div class="teaser-frame">
+          <img src="./static/images/pose-jepa-teaser.svg" alt="Conceptual Pose-JEPA diagram showing two camera views connected through a pose-grounded latent world model to a shared 3D scene.">
+        </div>
+        <p id="teaser-caption" class="teaser-caption">
+          <strong>Pose-grounded latent prediction.</strong> Pose-JEPA studies how camera motion and 3D scene structure can be represented directly in a predictive latent space.
+        </p>
+      </div>
+    </section>
+
+    <section id="abstract" class="section">
+      <div class="container content-narrow reveal">
+        <p class="eyebrow">Overview</p>
+        <h2>Abstract</h2>
+        <p class="abstract-text">
+          Joint-Embedding Predictive Architectures learn by predicting in representation space rather than reconstructing pixels. Pose-JEPA investigates how this principle can be grounded in camera pose, with the goal of learning representations that are useful for latent world models while retaining the geometric structure of visual observations. The project studies pose-aware latent prediction as a bridge between representation learning, relative camera motion, and 3D scene understanding.
+        </p>
+      </div>
+    </section>
+
+    <section id="approach" class="section section-tinted">
+      <div class="container is-wide reveal">
+        <p class="eyebrow">Approach</p>
+        <h2>Learning a world model with geometric grounding</h2>
+        <p class="section-lead">A conceptual view of the project. The final architecture and experimental details will be added with the paper release.</p>
+
+        <div class="pipeline-card">
+          <img src="./static/images/pose-jepa-pipeline.svg" alt="Conceptual pipeline from multi-view observations through a shared visual encoder and pose-conditioned predictor to a geometry-aware latent representation.">
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-index">01</span>
+            <h3>Multi-view observations</h3>
+            <p>Related views provide visual evidence of how scene content changes under camera motion.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">02</span>
+            <h3>Pose-grounded prediction</h3>
+            <p>Relative pose acts as a geometric condition for reasoning about transformations in latent space.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">03</span>
+            <h3>Latent world modeling</h3>
+            <p>The learned representation is studied as a compact state for downstream geometric reasoning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-wide reveal">
+        <div class="split-heading">
+          <div>
+            <p class="eyebrow">Research focus</p>
+            <h2>What does a pose-grounded latent retain?</h2>
+          </div>
+          <p>Pose-JEPA centers the evaluation on geometric information rather than visual reconstruction quality alone.</p>
+        </div>
+        <div class="question-grid">
+          <article>
+            <div class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="m10 11 4-3M10 13l4 3"/></svg>
+            </div>
+            <h3>Pose awareness</h3>
+            <p>Whether latent representations preserve cues related to relative camera motion.</p>
+          </article>
+          <article>
+            <div class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m4 17 4-10 4 10 4-10 4 10M3 20h18"/></svg>
+            </div>
+            <h3>Geometric structure</h3>
+            <p>How consistently the embedding organizes observations of the same 3D scene.</p>
+          </article>
+          <article>
+            <div class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8 12 4l8 4-8 4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg>
+            </div>
+            <h3>World-model utility</h3>
+            <p>How pose grounding supports a compact predictive state for future reasoning tasks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section citation-section">
+      <div class="container content-narrow reveal">
+        <p class="eyebrow">Reference</p>
+        <div class="citation-heading">
+          <h2>BibTeX</h2>
+          <button class="copy-button" type="button" data-copy-target="bibtex" aria-label="Copy BibTeX citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex"><code>@misc{ito2026posejepa,
+  title  = {Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models},
+  author = {Ito, Kenta and Saito, Hideo and Hatano, Masashi},
+  note   = {Coming soon},
+  year   = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>Pose-JEPA · Coming soon</p>
+      <p>This page uses the <a href="https://nerfies.github.io/">Nerfies</a> academic project-page pattern.</p>
+    </div>
+  </footer>
+
+  <script src="./static/js/index.js"></script>
+</body>
+</html>
