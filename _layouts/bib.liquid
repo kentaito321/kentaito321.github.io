@@ -73,12 +73,16 @@
 
     <div class="mt-3 flex flex-wrap gap-2">
       {% if entry.pdf %}
-        {% if entry.pdf contains '://' or entry.pdf == '#' %}
-          {% assign pdf_url = entry.pdf %}
+        {% if entry.pdf == '#' %}
+          <span class="{{ btn }} cursor-not-allowed opacity-40 hover:bg-transparent dark:hover:bg-transparent" aria-disabled="true" title="Paper coming soon"><i class="fa-solid fa-file-lines"></i> Paper</span>
         {% else %}
-          {% assign pdf_url = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
+          {% if entry.pdf contains '://' %}
+            {% assign pdf_url = entry.pdf %}
+          {% else %}
+            {% assign pdf_url = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
+          {% endif %}
+          <a href="{{ pdf_url }}" class="{{ btn }}"><i class="fa-solid fa-file-lines"></i> Paper</a>
         {% endif %}
-        <a href="{{ pdf_url }}" class="{{ btn }}"><i class="fa-solid fa-file-lines"></i> Paper</a>
       {% endif %}
       {% if entry.html %}
         <a href="{{ entry.html }}" class="{{ btn }}"><i class="fa-solid fa-link"></i> Link</a>
