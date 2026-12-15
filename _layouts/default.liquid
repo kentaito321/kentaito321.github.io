@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.url == '/' %}Kenta Ito | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}</title>
-  <meta name="description" content="{{ site.description | strip | escape }}">
+  <title>{% if page.url == '/' %}Kenta Ito (伊藤健太) | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}</title>
+  <meta name="description" content="{% if page.url == '/' %}Official website of Kenta Ito (伊藤健太, いとうけんた), a PhD candidate at Keio University working on computer vision.{% else %}{{ site.description | strip | escape }}{% endif %}">
   <meta name="author" content="Kenta Ito">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -12,8 +12,8 @@
   <meta name="google-site-verification" content="{{ site.google_site_verification }}">
   {% endif %}
   <meta property="og:site_name" content="Kenta Ito">
-  <meta property="og:title" content="{% if page.url == '/' %}Kenta Ito | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}">
-  <meta property="og:description" content="{{ site.description | strip | escape }}">
+  <meta property="og:title" content="{% if page.url == '/' %}Kenta Ito (伊藤健太) | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}">
+  <meta property="og:description" content="{% if page.url == '/' %}Official website of Kenta Ito (伊藤健太, いとうけんた), a PhD candidate at Keio University working on computer vision.{% else %}{{ site.description | strip | escape }}{% endif %}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {% if page.url == '/' %}
@@ -26,6 +26,7 @@
       "@type": "Person",
       "@id": "{{ '/' | absolute_url }}#kenta-ito",
       "name": "Kenta Ito",
+      "alternateName": ["伊藤健太", "いとうけんた"],
       "url": "{{ '/' | absolute_url }}",
       "image": "{{ '/assets/img/profile2026.png' | absolute_url }}",
       "jobTitle": "PhD Candidate",
