@@ -1,13 +1,15 @@
-const copyButton = document.querySelector('[data-copy-target]');
+const copyButton = document.querySelector("[data-copy-target]");
 
-copyButton?.addEventListener('click', async () => {
+copyButton?.addEventListener("click", async () => {
   const target = document.getElementById(copyButton.dataset.copyTarget);
   if (!target) return;
 
   try {
     await navigator.clipboard.writeText(target.innerText.trim());
-    copyButton.textContent = 'Copied';
-    window.setTimeout(() => { copyButton.textContent = 'Copy'; }, 1800);
+    copyButton.textContent = "Copied";
+    window.setTimeout(() => {
+      copyButton.textContent = "Copy";
+    }, 1800);
   } catch {
     const range = document.createRange();
     range.selectNodeContents(target);
@@ -17,4 +19,4 @@ copyButton?.addEventListener('click', async () => {
   }
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
