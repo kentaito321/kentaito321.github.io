@@ -3,10 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ site.title }}</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/favicon-16.png' | relative_url }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <title>{% if page.url == '/' %}Kenta Ito | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}</title>
+  <meta name="description" content="{{ site.description | strip | escape }}">
+  <meta name="author" content="Kenta Ito">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="Kenta Ito">
+  <meta property="og:title" content="{% if page.url == '/' %}Kenta Ito | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}">
+  <meta property="og:description" content="{{ site.description | strip | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "{{ page.url | absolute_url }}",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "{{ '/' | absolute_url }}#kenta-ito",
+      "name": "Kenta Ito",
+      "url": "{{ '/' | absolute_url }}",
+      "image": "{{ '/assets/img/profile2026.png' | absolute_url }}",
+      "jobTitle": "PhD Candidate",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Keio University",
+        "url": "https://www.keio.ac.jp/en/"
+      },
+      "sameAs": [
+        "https://github.com/kentaito321",
+        "https://www.linkedin.com/in/kenta-ito/",
+        "https://scholar.google.com/citations?user=3N6DRUUAAAAJ",
+        "https://orcid.org/0009-0002-1469-6662"
+      ]
+    }
+  }
+  </script>
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}?v=20261215">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}?v=20261215">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/favicon-16.png' | relative_url }}?v=20261215">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=20261215">
   <script>
     // Apply dark mode before render to avoid flash
     const _stored = localStorage.getItem('theme');
