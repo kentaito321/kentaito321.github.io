@@ -8,6 +8,9 @@
   <meta name="author" content="Kenta Ito">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if site.google_site_verification %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {% endif %}
   <meta property="og:site_name" content="Kenta Ito">
   <meta property="og:title" content="{% if page.url == '/' %}Kenta Ito | Computer Vision Researcher{% elsif page.title %}{{ page.title | capitalize }} | Kenta Ito{% else %}Kenta Ito{% endif %}">
   <meta property="og:description" content="{{ site.description | strip | escape }}">
