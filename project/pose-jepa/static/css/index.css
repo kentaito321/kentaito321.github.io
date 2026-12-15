@@ -174,7 +174,8 @@ h1 {
 .author { white-space: nowrap; }
 .authors sup,
 .affiliation sup { font-size: .68em; line-height: 0; vertical-align: super; }
-.affiliation { margin: .25rem 0 1.75rem; color: var(--muted); font-size: .95rem; }
+.affiliation { margin: .25rem 0 .3rem; color: var(--muted); font-size: .95rem; }
+.venue { margin: 0 0 1.75rem; color: #444; font-size: clamp(1rem, 1.8vw, 1.15rem); font-weight: 650; }
 
 .publication-links {
   display: flex;
