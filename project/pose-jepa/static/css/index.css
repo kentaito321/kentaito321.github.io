@@ -171,6 +171,8 @@ h1 {
 }
 .authors a { color: #333; text-decoration: none; border-bottom: 1px solid #bcbcbc; }
 .authors a:hover { border-bottom-color: currentColor; }
+.authors sup,
+.affiliation sup { font-size: .68em; line-height: 0; vertical-align: super; }
 .affiliation { margin: .25rem 0 1.75rem; color: var(--muted); font-size: .95rem; }
 
 .publication-links {
