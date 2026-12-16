@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models — coming soon from Kenta Ito, Hideo Saito, and Masashi Hatano.">
+  <meta name="description" content="Pose-JEPA is a camera-pose-conditioned latent world model for relative camera pose estimation, target-view generation, and depth prediction.">
+  <meta name="keywords" content="Pose-JEPA, Kenta Ito, Hideo Saito, Masashi Hatano, 3DV 2027, latent world model, camera pose estimation, novel view synthesis">
   <meta property="og:title" content="Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models">
-  <meta property="og:description" content="A project on pose-grounded representations for latent world models. Coming soon.">
+  <meta property="og:description" content="A pose-grounded latent world model that unifies relative camera pose estimation and novel-view prediction.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kentaito321.github.io/project/pose-jepa/static/images/pose-jepa-teaser.svg">
+  <meta property="og:image" content="https://kentaito321.github.io/project/pose-jepa/static/images/teaser.svg">
   <title>Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261215">
   <link rel="icon" type="image/png" href="/assets/favicon-32.png?v=20261215" sizes="32x32">
@@ -17,41 +18,271 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="site-nav" aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="/" aria-label="Kenta Ito home">
-        <span>Pose-JEPA</span>
-      </a>
-      <div class="nav-links">
-        <a href="#abstract">Abstract</a>
-        <a href="#approach">Approach</a>
-        <a href="#citation">Citation</a>
-      </div>
-    </div>
-  </nav>
-
   <main id="main">
-    <section class="hero">
-      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+    <header class="hero">
       <div class="container hero-content">
-        <div class="status-pill"><span aria-hidden="true"></span> Coming soon</div>
-        <h1><span class="title-accent">Pose-JEPA:</span> Learning Pose-Grounded Representation for Latent World Models</h1>
+        <h1><span>Pose-JEPA</span>: Learning Pose-Grounded Representation for Latent World Models</h1>
 
         <div class="authors" aria-label="Authors">
           <span class="author"><a href="https://kentaito321.github.io/">Kenta Ito</a><sup>1</sup></span>
-          <span aria-hidden="true">·</span>
           <span class="author"><a href="https://hs-keio.github.io/">Hideo Saito</a><sup>1</sup></span>
-          <span aria-hidden="true">·</span>
           <span class="author"><a href="https://masashi-hatano.github.io/">Masashi Hatano</a><sup>2</sup></span>
         </div>
-        <p class="affiliation"><sup>1</sup> Keio University <span aria-hidden="true">·</span> <sup>2</sup> The University of Tokyo</p>
+        <p class="affiliation"><sup>1</sup> Keio University <span aria-hidden="true">&nbsp;&nbsp;</span> <sup>2</sup> The University of Tokyo</p>
         <p class="venue">International Conference on 3D Vision (3DV) 2027</p>
 
+        <div class="publication-links" aria-label="Publication links">
+          <span class="button button-dark button-disabled" aria-label="Paper coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4V21.25H6z"/><path d="M14 2.75v4h4M8.5 12h7M8.5 15.5h7"/></svg>
+            Paper coming soon
+          </span>
+          <span class="button button-light button-disabled" aria-label="Code coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            Code coming soon
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section section-rule" id="abstract">
+      <div class="container reveal">
+        <div class="abstract-layout">
+          <div class="abstract-copy">
+            <p class="eyebrow abstract-heading">Abstract</p>
+            <p class="abstract-text">Learning-based 3D vision has made significant progress in both camera pose estimation and novel view synthesis. Bridging these directions requires a representation that is both grounded in pose and predictive of unseen appearance. Pose-JEPA is a camera-pose-conditioned latent world model that unifies relative camera pose estimation and novel-view prediction. Given a context image and a relative 6-DoF camera pose, it predicts the latent representation of the target view. The learned representation supports latent-space pose search without an explicit pose head, while lightweight decoders recover the target image and depth map.</p>
+          </div>
+          <figure class="abstract-teaser">
+            <img src="./static/images/teaser.svg" alt="Pose-JEPA supports both camera pose estimation and novel view synthesis in a single model.">
+            <figcaption><strong>Pose-JEPA</strong> is a camera-pose-conditioned latent world model that unifies camera pose estimation and novel view prediction in a single model. It can recover the relative camera pose through latent agreement and predict the target-view latent, which can be decoded into an image and depth map.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container reveal">
+        <p class="eyebrow method-heading">Method</p>
+
+        <figure class="paper-figure figure-card method-figure">
+          <img src="./static/images/method.svg" alt="Pose-JEPA training architecture and its applications to relative camera pose estimation, target view generation, and depth prediction.">
+          <figcaption><strong>Pose-JEPA overview.</strong> Four representation-space objectives shape a pose-retrievable latent landscape. At inference, the same model supports latent-space pose search, target-view generation, and depth prediction.</figcaption>
+        </figure>
+
+        <div class="section-heading method-description">
+          <h2>Predict the target view in latent space</h2>
+          <p>Pose-JEPA conditions a predictor on the context representation and a per-patch raymap derived from relative camera pose and intrinsics.</p>
+        </div>
+
+        <div class="method-points">
+          <article>
+            <p class="point-number">01</p>
+            <h3>Pose-conditioned prediction</h3>
+            <p>A raymap injects relative camera pose and intrinsics at every predictor block.</p>
+          </article>
+          <article>
+            <p class="point-number">02</p>
+            <h3>Pose-grounded representation</h3>
+            <p>Contrastive and perturbation objectives make the correct relative pose identifiable in latent space.</p>
+          </article>
+          <article>
+            <p class="point-number">03</p>
+            <h3>One latent, three tasks</h3>
+            <p>The learned latent supports pose estimation, unseen-view generation, and target-depth prediction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="results">
+      <div class="container reveal">
+        <p class="eyebrow results-heading">Results</p>
+        <div class="results-description">
+          <h2>Inverse and forward prediction from one representation</h2>
+          <p>Evaluated on WildRGB-D, Pose-JEPA recovers relative camera motion and predicts appearance and geometry at unseen viewpoints.</p>
+        </div>
+
+        <div class="metrics" aria-label="Selected quantitative results">
+          <article>
+            <h3>Pose estimation</h3>
+            <dl class="metric-values">
+              <div><dt>AUC@5</dt><dd>55.5</dd></div>
+              <div><dt>AUC@15</dt><dd>80.4</dd></div>
+              <div><dt>AUC@30</dt><dd>87.9</dd></div>
+            </dl>
+            <p>Recovered through latent-space search.</p>
+          </article>
+          <article>
+            <h3>Target-view image</h3>
+            <dl class="metric-values">
+              <div><dt>PSNR</dt><dd>14.23 <small>(13.70)</small></dd></div>
+              <div><dt>SSIM</dt><dd>0.380 <small>(0.339)</small></dd></div>
+              <div><dt>LPIPS</dt><dd>0.416 <small>(0.440)</small></dd></div>
+              <div><dt>KID</dt><dd>0.0263 <small>(0.0345)</small></dd></div>
+            </dl>
+            <p><strong>Pose-JEPA<sup>&dagger;</sup></strong> additionally uses context pixels warped with predicted depth. Values in parentheses are <strong>Pose-JEPA</strong>.</p>
+          </article>
+          <article>
+            <h3>Target-view depth</h3>
+            <dl class="metric-values">
+              <div><dt>&delta;<sub>1</sub></dt><dd>80.9</dd></div>
+              <div><dt>AbsRel</dt><dd>0.155</dd></div>
+              <div><dt>SILog</dt><dd>19.9</dd></div>
+              <div><dt>RMSE</dt><dd>0.362</dd></div>
+            </dl>
+            <p>Predicted from context and relative pose.</p>
+          </article>
+        </div>
+
+        <div class="result-stack">
+          <figure class="paper-figure figure-card">
+            <img src="./static/images/pose-estimation.svg" alt="Qualitative relative camera pose estimation comparison between Pose-JEPA and six baseline methods.">
+            <figcaption><strong>Relative camera pose estimation.</strong> Pose-JEPA recovers the target camera pose through latent-space search without an explicit pose head or geometric decoder.</figcaption>
+            <details class="table-disclosure">
+              <summary><span class="view-label">View full table</span><span class="hide-label">Hide table</span></summary>
+              <div class="table-scroll">
+                <table class="metric-table pose-table">
+                  <caption>Relative pose estimation</caption>
+                  <thead>
+                    <tr>
+                      <th rowspan="2" scope="col">Method</th>
+                      <th colspan="3" scope="colgroup">AUC &uarr;</th>
+                      <th colspan="3" scope="colgroup">RRA &uarr;</th>
+                      <th colspan="3" scope="colgroup">RTA &uarr;</th>
+                      <th rowspan="2" scope="col">Med. rot. &darr;</th>
+                      <th rowspan="2" scope="col">Med. trans. &darr;</th>
+                    </tr>
+                    <tr>
+                      <th scope="col">@5</th><th scope="col">@15</th><th scope="col">@30</th>
+                      <th scope="col">@5</th><th scope="col">@15</th><th scope="col">@30</th>
+                      <th scope="col">@5</th><th scope="col">@15</th><th scope="col">@30</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="table-group"><th colspan="12" scope="rowgroup">Multi-view methods</th></tr>
+                    <tr><th scope="row">VGGT</th><td>72.1</td><td>89.0</td><td>94.0</td><td>94.5</td><td>98.5</td><td>99.0</td><td>97.0</td><td>99.0</td><td>99.5</td><td>1.40</td><td>0.70</td></tr>
+                    <tr><th scope="row">MapAnything</th><td>9.6</td><td>55.6</td><td>76.6</td><td>27.5</td><td>95.0</td><td>98.0</td><td>75.0</td><td>98.5</td><td>99.5</td><td>6.50</td><td>3.20</td></tr>
+                    <tr><th scope="row">DepthAnything3</th><td>63.3</td><td>83.4</td><td>89.9</td><td>87.0</td><td>95.5</td><td>96.5</td><td>95.5</td><td>97.5</td><td>98.5</td><td>1.90</td><td>0.90</td></tr>
+                    <tr class="table-group"><th colspan="12" scope="rowgroup">Two-view methods</th></tr>
+                    <tr><th scope="row">DUSt3R</th><td>29.9</td><td>65.6</td><td>78.6</td><td>58.5</td><td>89.5</td><td>92.0</td><td>84.5</td><td>93.0</td><td>95.0</td><td>4.00</td><td>2.20</td></tr>
+                    <tr><th scope="row">MASt3R</th><td>27.2</td><td>69.9</td><td>83.8</td><td>55.0</td><td>97.0</td><td>98.0</td><td>94.0</td><td>98.5</td><td>99.0</td><td>4.50</td><td>2.30</td></tr>
+                    <tr><th scope="row">Reloc3r</th><td>31.5</td><td>66.0</td><td>79.3</td><td>59.5</td><td>90.5</td><td>93.5</td><td>84.0</td><td>94.5</td><td>98.0</td><td>4.10</td><td>1.90</td></tr>
+                    <tr class="our-row"><th scope="row">Pose-JEPA</th><td>55.5</td><td>80.4</td><td>87.9</td><td>86.0</td><td>95.5</td><td>96.0</td><td>90.5</td><td>95.5</td><td>98.5</td><td>2.07</td><td>1.43</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+
+          <figure class="paper-figure figure-card">
+            <img src="./static/images/view-generation.svg" alt="Target view generation examples comparing Pose-JEPA with regression and diffusion baselines.">
+            <figcaption><strong>Target-view generation.</strong> The predicted target latent can be decoded into an image of the unobserved view.</figcaption>
+            <details class="table-disclosure">
+              <summary><span class="view-label">View full table</span><span class="hide-label">Hide table</span></summary>
+              <div class="table-scroll">
+                <table class="metric-table">
+                  <caption>Target-view generation</caption>
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">PSNR &uarr;</th><th scope="col">SSIM &uarr;</th><th scope="col">LPIPS &darr;</th><th scope="col">KID &darr;</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="table-group"><th colspan="5" scope="rowgroup">Regression based</th></tr>
+                    <tr><th scope="row">Flash3D</th><td>13.23</td><td>0.405</td><td>0.577</td><td>0.0780</td></tr>
+                    <tr><th scope="row">LVSM</th><td>12.78</td><td>0.377</td><td>0.710</td><td>0.1465</td></tr>
+                    <tr class="table-group"><th colspan="5" scope="rowgroup">Diffusion based</th></tr>
+                    <tr><th scope="row">ViewCrafter</th><td>10.93</td><td>0.305</td><td>0.564</td><td>0.0347</td></tr>
+                    <tr><th scope="row">SEVA</th><td>15.04</td><td>0.435</td><td>0.277</td><td>0.0021</td></tr>
+                    <tr class="our-row"><th scope="row">Pose-JEPA</th><td>13.70</td><td>0.339</td><td>0.440</td><td>0.0345</td></tr>
+                    <tr class="our-row"><th scope="row">Pose-JEPA<sup>&dagger;</sup></th><td>14.23</td><td>0.380</td><td>0.416</td><td>0.0263</td></tr>
+                    <tr class="upper-bound-row"><th scope="row">Pose-JEPA<sup>&Dagger;</sup></th><td>15.25</td><td>0.448</td><td>0.381</td><td>0.0256</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+
+          <figure class="paper-figure figure-card">
+            <img src="./static/images/depth-prediction.svg" alt="Target-view depth prediction from only a context image and camera pose, compared with methods that observe the target image.">
+            <figcaption><strong>Target-view depth prediction.</strong> Pose-JEPA predicts dense target-view geometry from only a context image and relative camera pose; the comparison methods observe the target image.</figcaption>
+            <details class="table-disclosure">
+              <summary><span class="view-label">View full table</span><span class="hide-label">Hide table</span></summary>
+              <div class="table-scroll">
+                <table class="metric-table">
+                  <caption>Target-view depth prediction</caption>
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">&delta;<sub>1</sub> &uarr;</th><th scope="col">AbsRel &darr;</th><th scope="col">SILog &darr;</th><th scope="col">RMSE &darr;</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="table-group"><th colspan="5" scope="rowgroup">Target as input</th></tr>
+                    <tr><th scope="row">DUSt3R</th><td>65.3</td><td>0.296</td><td>35.6</td><td>0.585</td></tr>
+                    <tr><th scope="row">MASt3R</th><td>93.7</td><td>0.079</td><td>11.2</td><td>0.217</td></tr>
+                    <tr><th scope="row">VGGT</th><td>98.4</td><td>0.026</td><td>6.1</td><td>0.113</td></tr>
+                    <tr><th scope="row">MapAnything</th><td>62.8</td><td>0.281</td><td>31.9</td><td>0.558</td></tr>
+                    <tr><th scope="row">DepthAnything3</th><td>71.1</td><td>0.173</td><td>22.8</td><td>0.441</td></tr>
+                    <tr class="our-row"><th scope="row">Pose-JEPA</th><td>84.2</td><td>0.128</td><td>15.8</td><td>0.328</td></tr>
+                    <tr class="table-group"><th colspan="5" scope="rowgroup">Context + pose as input</th></tr>
+                    <tr class="our-row"><th scope="row">Pose-JEPA</th><td>80.9</td><td>0.155</td><td>19.9</td><td>0.362</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="analysis">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div>
+            <h2>Visualizing the predicted target latent</h2>
+          </div>
+          <p>Lightweight task-specific heads probe the frozen Pose-JEPA representation, while PCA reveals spatially aligned target-view structure.</p>
+        </div>
+
+        <figure class="paper-figure figure-card">
+          <img src="./static/images/decoder-training.svg" alt="Training diagrams for target view generation and target depth prediction on top of frozen Pose-JEPA representations.">
+          <figcaption><strong>Figure A1. Decoder training.</strong> The RCDM image decoder and DPT depth head are trained on top of the frozen encoder and predictor.</figcaption>
+        </figure>
+
+        <figure class="paper-figure figure-card pca-figure">
+          <img src="./static/images/pca-visualization.svg" alt="PCA visualization of context, target, and predicted target feature maps across evaluation scenes.">
+          <figcaption><strong>PCA visualization.</strong> Top-three PCA components, shown as RGB, for the context, target, and predicted target feature maps. Predicted features preserve target-view scene structure from context and relative pose alone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="container content-narrow reveal">
+        <div class="citation-heading">
+          <h2>Citation</h2>
+          <button class="copy-button" type="button" data-copy-target="bibtex" aria-label="Copy BibTeX citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex">@inproceedings{ito2027posejepa,
+  title     = {Pose-JEPA: Learning Pose-Grounded Representation for Latent World Models},
+  author    = {Ito, Kenta and Saito, Hideo and Hatano, Masashi},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year      = {2027}
+}</pre>
+      </div>
+    </section>
+
+    <section class="acknowledgements" id="acknowledgements">
+      <div class="container content-narrow reveal">
+        <h2>Acknowledgements</h2>
+        <p>This work was supported in part by <a href="https://doctoral-support.keio.ac.jp/spring/boost/" target="_blank" rel="noopener noreferrer">JST BOOST</a> under Grant JPMJBS2409.</p>
       </div>
     </section>
   </main>
 
+  <footer>
+    <div class="container footer-inner">
+      <p>Pose-JEPA · 3DV 2027</p>
+      <p>Website inspired by the <a href="https://nerfies.github.io/">Nerfies</a> project page.</p>
+    </div>
+  </footer>
 
   <script src="./static/js/index.js"></script>
 </body>
